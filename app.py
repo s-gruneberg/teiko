@@ -50,16 +50,23 @@ def main():
     
     with tab2:
         st.header("Responder vs Non-Responder Analysis")
-        st.write("Comparing cell population frequencies for melanoma patients treated with miraclib")
+        st.write("Comparing cell population frequencies for melanoma patients treated with miraclib (PBMC samples only)")
         
         stats_df, responders_df, nonresponders_df = analysis.compare_responders_vs_nonresponders(DB_PATH)
         
         st.subheader("Statistical Summary")
-        st.dataframe(stats_df, use_container_width=True)
+        
+        display_df = stats_df[['population', 'responder_mean', 'nonresponder_mean', 'p_value', 'significant']].copy()
+        display_df.columns = ['Population', 'Responder Mean (%)', 'Non-Responder Mean (%)', 'p-value', 'Significant']
+        display_df['Responder Mean (%)'] = display_df['Responder Mean (%)'].round(2)
+        display_df['Non-Responder Mean (%)'] = display_df['Non-Responder Mean (%)'].round(2)
+        display_df['p-value'] = display_df['p-value'].round(4)
+        
+        st.dataframe(display_df, use_container_width=True)
         
         significant = stats_df[stats_df['significant'] == True]
         if len(significant) > 0:
-            st.success(f"Significant differences found in: {', '.join(significant['population'].tolist())}")
+            st.success(f"**Significant differences found in: {', '.join(significant['population'].tolist())}** (p < 0.05)")
         else:
             st.info("No significant differences found (p < 0.05)")
         

@@ -105,8 +105,6 @@ def compare_responders_vs_nonresponders(db_path):
             'population': pop,
             'responder_mean': responder_vals.mean(),
             'nonresponder_mean': nonresponder_vals.mean(),
-            'responder_median': pd.Series(responder_vals).median(),
-            'nonresponder_median': pd.Series(nonresponder_vals).median(),
             'p_value': pvalue,
             'significant': pvalue < 0.05
         })
